@@ -1,0 +1,17 @@
+name: Bug report
+description: Reproducible package or device behavior
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Unity patch, package version/commit, device model, OS/API, scripting backend and minification.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and observed result
+      description: Include preset, HapticResult, capability/diagnostic output, settings and expected behavior. Remove personal data.
+    validations:
+      required: true

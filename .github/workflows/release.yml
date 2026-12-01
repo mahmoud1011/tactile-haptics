@@ -1,0 +1,32 @@
+name: Draft preview release
+on:
+  push:
+    tags: ['v0.*']
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+  draft:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check tag and package version
+        run: node -e "const p=require('./package.json'); if(process.env.GITHUB_REF_NAME !== 'v'+p.version) process.exit(1)"
+      - run: node tools~/pack.mjs
+      - run: node tools~/verify-archive.mjs
+      - name: Prepare release assets
+        run: |
+          cp Runtime/Plugins/Android/TactileHaptics.aar artifacts/
+          cd artifacts
+          sha256sum *.aar *.tgz > SHA256SUMS
+      - name: Create draft prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --draft --prerelease --title "Tactile Haptics $GITHUB_REF_NAME" --notes-file CHANGELOG.md artifacts/*.tgz artifacts/*.aar artifacts/SHA256SUMS

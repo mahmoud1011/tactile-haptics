@@ -1,0 +1,1 @@
+{"name":"TactileFoundry.Haptics.Tests","rootNamespace":"TactileFoundry.Haptics.Tests","references":["TactileFoundry.Haptics","TactileFoundry.Haptics.Core"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"]}

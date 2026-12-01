@@ -1,0 +1,11 @@
+{
+  "name": "com.tactilefoundry.haptics",
+  "version": "0.1.0",
+  "displayName": "Tactile Haptics",
+  "description": "Native mobile haptic presets with explicit dispatch results and Unity lifecycle handling. iOS is experimental.",
+  "unity": "6000.3",
+  "license": "MIT",
+  "author": { "name": "Mahmoud Anwar", "url": "https://github.com/mahmoud1011" },
+  "keywords": ["haptics", "android", "ios", "native-plugin", "mobile"],
+  "samples": [{ "displayName": "Haptics Playground", "description": "Preset panel and target-tapping demo. Requires uGUI 2.0 and TMP Essentials.", "path": "Samples~/Playground" }]
+}

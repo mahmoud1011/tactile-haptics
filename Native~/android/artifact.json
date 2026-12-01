@@ -1,0 +1,6 @@
+{
+  "sourceSha256": "bb0135a57fbb77f2b86da604a5b1b5f4cb05d238dbca3ef2df1db3db26814c20",
+  "aarSha256": "b6ef565041007b4d32f14467ea2e8e14c31e278aab1d136810d96cc894eeb386",
+  "compileSdk": 36,
+  "javaTarget": 8
+}
