@@ -11,6 +11,10 @@ Changes follow Keep a Changelog and Semantic Versioning.
 - Editor simulation diagnostics and optional target-game/preset-panel sample.
 - Policy checks, Android mapping tests, Unity integration tests and packaging tools.
 
+### Fixed
+- Resolve TMP settings through TMP instead of requiring a Resources-only asset.
+- Allow explicit refresh of generated Playground files after pulling sample updates.
+
 ### Pending verification
 - Unity compilation/import, player builds and sample layout.
 - Android physical-device results and dispatch/allocation measurements.

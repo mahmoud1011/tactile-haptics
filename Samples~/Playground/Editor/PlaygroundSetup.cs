@@ -13,8 +13,9 @@ namespace TactileFoundry.Haptics.Samples.Editor
         [MenuItem("Tools/Tactile Foundry/Create Playground Scene")]
         public static void CreateScene()
         {
-            if (Resources.Load<TMPro.TMP_Settings>("TMP Settings") == null)
-                throw new System.InvalidOperationException("Import TMP Essentials from Window > TextMeshPro before creating the playground.");
+            // TMP can resolve project or package settings outside Resources.
+            if (TMPro.TMP_Settings.instance == null)
+                throw new System.InvalidOperationException("TextMesh Pro could not resolve its settings. Check uGUI installation and Console errors.");
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             Directory.CreateDirectory("Assets/Scenes");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

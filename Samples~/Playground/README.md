@@ -9,6 +9,11 @@ The menu asks to save existing work before creating the scene. It writes
 The sample creates its UI at runtime; no scene YAML or external artwork is required.
 TMP Essentials supplies the project settings and default font. A runtime font from
 Unity's built-in font is used only if those settings have no assigned default font.
+After pulling sample changes, run `node tools~/prepare-dev.mjs --refresh` from
+the repository root to update Development~/Assets/Playground. This overwrites
+matching generated sample files; keep custom edits in Samples~/Playground.
+TMP settings are resolved through TMP itself, including package-provided settings.
+
 It creates an EventSystem only if none exists, selecting the Input System module
 when that package is enabled, or StandaloneInputModule otherwise.
 
