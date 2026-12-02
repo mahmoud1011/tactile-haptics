@@ -9,7 +9,7 @@ versions, commit hash and logs for each executed check. See artifacts/ for local
 | Java preset mapping checks | Run locally; results recorded in local-verification.md |
 | AAR source compilation/rebuild | Run locally; results recorded in local-verification.md |
 | Package/archive structure | Run locally; results recorded in local-verification.md |
-| Unity 6000.3.24f1 import/compile | Pending — no runnable Editor on preparation machine |
+| Root Unity 6000.5.8f1 import/compile | Pending — no runnable Editor on preparation machine |
 | EditMode integration tests | Pending |
 | Clean-project Git/tarball install + sample import | Pending |
 | Android minified ARM64 IL2CPP build | Pending |
@@ -19,16 +19,18 @@ versions, commit hash and logs for each executed check. See artifacts/ for local
 
 ## Unity handoff
 
-1. Use Unity 6000.3.24f1 with Android Build Support on the connected PC.
-2. Run `node tools~/prepare-dev.mjs`; open Development~, let defaults/packages import, then import TMP Essentials.
-3. Run EditMode tests including enter/exit Play Mode; repeat with domain reload disabled.
-4. Create the sample scene, inspect portrait/landscape and small-screen scrolling.
-5. Test mouse and touch; verify one EventSystem and valid input module.
-6. Test preset buttons, enabled control, 40 ms/off toggle and rapid-fire outcomes.
-7. Complete/restart the target game; verify visible feedback with haptics disabled.
-8. Test optional sound clips. Check logs for new errors.
-9. Install the packed tarball in a clean project; import the sample separately.
-10. Build Android ARM64 IL2CPP, then repeat with minification enabled to exercise JNI keep rules.
+1. Use Unity 6000.5.8f1 and open the repository root, which now contains Assets, Packages and ProjectSettings.
+2. Keep the fresh Hub-generated dependencies; the embedded haptics package is discovered automatically.
+3. Close Unity and run `node tools~/prepare-dev.mjs`, then reopen the root project. Use --refresh for later sample updates.
+4. Import TMP Essential Resources only if Unity requests them. Skip Examples & Extras.
+5. Create the Playground scene through Tools > Tactile Foundry and inspect portrait/landscape scrolling.
+6. Test mouse/touch, enabled state, rapid calls, target completion/restart and optional audio.
+7. Configure Unity Test Framework and package testables when running the EditMode integration tests; repeat with domain reload disabled.
+8. Build Android ARM64 IL2CPP, then repeat with minification enabled to exercise JNI keep rules.
+9. Install the exported tarball or Git subfolder URL in a separate clean project and import its sample.
+
+The previous Development~ project has been removed. Root-level Hub-generated
+settings/assets are retained. Unity integration remains pending until executed.
 
 ## Physical-device record template
 

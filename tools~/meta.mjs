@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { root } from './lib.mjs';
+import { packageRoot as root } from './lib.mjs';
 export function assets() {
   const list = [];
   function walk(relative) {

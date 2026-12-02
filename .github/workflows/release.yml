@@ -18,12 +18,12 @@ jobs:
         with:
           node-version: 24
       - name: Check tag and package version
-        run: node -e "const p=require('./package.json'); if(process.env.GITHUB_REF_NAME !== 'v'+p.version) process.exit(1)"
+        run: node -e "const p=require('./Packages/com.tactilefoundry.haptics/package.json'); if(process.env.GITHUB_REF_NAME !== 'v'+p.version) process.exit(1)"
       - run: node tools~/pack.mjs
       - run: node tools~/verify-archive.mjs
       - name: Prepare release assets
         run: |
-          cp Runtime/Plugins/Android/TactileHaptics.aar artifacts/
+          cp Packages/com.tactilefoundry.haptics/Runtime/Plugins/Android/TactileHaptics.aar artifacts/
           cd artifacts
           sha256sum *.aar *.tgz > SHA256SUMS
       - name: Create draft prerelease

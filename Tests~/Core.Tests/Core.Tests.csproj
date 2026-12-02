@@ -7,7 +7,7 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../Runtime/Core/*.cs" />
+    <Compile Include="../../Packages/com.tactilefoundry.haptics/Runtime/Core/*.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 </Project>

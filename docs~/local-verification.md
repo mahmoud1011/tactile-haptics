@@ -1,5 +1,8 @@
 # Local preparation results — 2026-12-01
 
+Historical preparation record from before the root-project migration. Current
+project layout is described in README.md; original version references below are historical.
+
 Preparation machine: Windows; Unity execution explicitly deferred by the owner.
 No Unity installation, activation, sign-in or launch was performed.
 

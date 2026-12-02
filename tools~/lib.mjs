@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 export const root = fileURLToPath(new URL('../', import.meta.url));
+export const packageRoot = path.join(root, 'Packages/com.tactilefoundry.haptics');
 export function run(command, args, options = {}) {
   const result = spawnSync(command, args, { cwd: root, stdio: 'inherit', ...options });
   if (result.error) throw result.error;

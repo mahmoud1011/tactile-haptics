@@ -14,7 +14,7 @@ obj/
 *.tgz
 .tools/
 artifacts/
-Development~/Assets/Playground/
-Development~/Assets/Playground.meta
-Development~/Assets/Scenes/
-Development~/Assets/Scenes.meta
+Assets/Playground/
+Assets/Playground.meta
+Assets/GeneratedHapticsScenes/
+Assets/GeneratedHapticsScenes.meta

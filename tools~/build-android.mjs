@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { root, run, files, executable } from './lib.mjs';
+import { root, packageRoot, run, files, executable } from './lib.mjs';
 import { zip } from './zip.mjs';
 const sdk = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT;
 if (!sdk) throw new Error('Set ANDROID_HOME to an Android SDK with platforms/android-36.');
@@ -17,7 +17,7 @@ run(javac, ['-source', '8', '-target', '8', '-encoding', 'UTF-8', '-g:none',
 const classes = Object.fromEntries(files(output).filter(f => f.endsWith('.class')).map(f => [path.relative(output, f).replaceAll('\\', '/'), fs.readFileSync(f)]));
 const aar = zip({ 'classes.jar': zip(classes), 'AndroidManifest.xml': fs.readFileSync(path.join(native, 'AndroidManifest.xml')),
   'proguard.txt': fs.readFileSync(path.join(native, 'consumer-rules.pro')), 'R.txt': '' });
-const destination = path.join(root, 'Runtime/Plugins/Android/TactileHaptics.aar');
+const destination = path.join(packageRoot, 'Runtime/Plugins/Android/TactileHaptics.aar');
 const sourceHash = createHash('sha256');
 for (const file of [...sources, path.join(native, 'AndroidManifest.xml'), path.join(native, 'consumer-rules.pro'), path.join(root, 'tools~/build-android.mjs'), path.join(root, 'tools~/zip.mjs')].sort()) {
   sourceHash.update(path.relative(root, file).replaceAll('\\', '/')); sourceHash.update(fs.readFileSync(file));

@@ -38,7 +38,7 @@ jobs:
           path: |
             artifacts/*.tgz
             artifacts/*.sha256
-            Runtime/Plugins/Android/TactileHaptics.aar
+            Packages/com.tactilefoundry.haptics/Runtime/Plugins/Android/TactileHaptics.aar
   ios-compile:
     runs-on: macos-latest
     steps:

@@ -1,110 +1,90 @@
 # Tactile Haptics
 
-Native mobile haptic presets for Unity, by **Tactile Foundry**.
-Seven presets, explicit dispatch results, lifecycle handling, and a playable sample.
+Native mobile haptic presets for Unity, by **Tactile Foundry**. MIT licensed.
 
-**0.1.0 development preview. Android device validation is pending. iOS is experimental,
-compile/device validation pending. No Unity version has been execution-verified yet.**
+**0.1.0 development preview. Android device validation is pending. iOS is experimental
+and device-unverified. The root project is Unity 6000.5.8f1; its haptics integration
+has not yet been executed in Unity by the preparation agent.**
 
-## Why this exists
+## Open the Unity project
 
-A small native-integration project with an inspectable C#/Java/Objective-C++ boundary.
-Its goal is predictable integration and honest platform reporting. Native presets
-can feel different across hardware; Android LightImpact and MediumImpact intentionally
-share the platform click on API 29+. This package does not promise identical sensations.
+**The repository root is the Unity project.** Add `tactile-haptics` itself to Unity Hub.
+Use **6000.5.8f1**, with Android Build Support, SDK, NDK and OpenJDK for device builds.
+The fresh Hub-generated Assets, project settings and package dependencies are retained.
+The obsolete Development~ project has been removed.
 
-## Install
+```text
+tactile-haptics/
+  Assets/                              # Fresh Unity project assets
+  Packages/
+    manifest.json                      # Hub-generated project dependencies
+    com.tactilefoundry.haptics/         # Editable embedded UPM package
+      Runtime/  Editor/  Tests/  Samples~/  Documentation~/
+      package.json
+  ProjectSettings/
+  Native~/  Tests~/  tools~/  docs~/     # Repository build tools and evidence
+```
 
-Target baseline: **Unity 6.3 LTS**. The development project pins **6000.3.24f1**;
-this is an intended baseline, not a tested compatibility claim.
+There is no local `file:../..` package reference to maintain. Unity discovers the
+embedded package in Packages automatically. The runtime package has no uGUI dependency;
+only the optional Playground uses the Editor's compatible Unity UI/uGUI package.
+Keep the fresh project's UI package version; do not install an old standalone TMP package.
 
-Until a public repository is created, install the local `package.json` using
-**Window > Package Manager > + > Install package from disk**. A built `.tgz` can
-also be installed through **Install package from tarball**. After publication,
-use the actual repository's Git URL with a version tag; no speculative URL is listed here.
+## Prepare the optional playground
+
+Close Unity, then run from the repository root with Node 24:
+
+```text
+node tools~/prepare-dev.mjs
+```
+
+After pulling sample updates, use `node tools~/prepare-dev.mjs --refresh` to overwrite
+the generated Assets/Playground files. Keep custom sample edits under
+Packages/com.tactilefoundry.haptics/Samples~/Playground. Unrelated destination files remain.
+Alternatively, import Haptics Playground through Package Manager; use one copy, not both.
+
+Open the repository root in Unity Hub. After compilation, choose **Tools > Tactile
+Foundry > Create Playground Scene**, then press Play. TMP settings are resolved through
+TMP itself, including package-provided settings. Import TMP Essential Resources only
+if Unity requests them; Examples & Extras are not needed.
+
+The sample has seven preset buttons, enable/rate-limit controls, diagnostics,
+a ten-target game, optional sound hooks and an opt-in CSV dispatch benchmark.
+Editor playback is simulation. **Window > Tactile Foundry > Haptics** opens diagnostics.
+
+## Use the package
 
 ```csharp
 using TactileFoundry.Haptics;
 
 Haptics.Enabled = true;
-Haptics.MinimumInterval = 0.04; // seconds; zero disables rate limiting
+Haptics.MinimumInterval = 0.04;
 HapticResult result = Haptics.Play(HapticPreset.MediumImpact);
 ```
 
-Call from Unity's main thread during Play Mode, for example in a UI callback.
-Background threads, Edit Mode, invalid enum values and invalid interval values are
-programming errors and throw. Native failures are contained and reported as results.
+Call on Unity's main thread during Play Mode. Results distinguish Dispatched,
+Disabled, RateLimited, Unavailable, Simulated and BackendFailure. Dispatched does
+not prove physical motor response. Invalid arguments and thread misuse throw;
+native failures are contained. Capabilities and Diagnostics expose backend facts.
 
-## Presets and results
+Seven presets: Selection, LightImpact, MediumImpact, HeavyImpact, Success, Warning, Error.
+Android light/medium share the platform click on API 29+. UIKit availability is Unknown;
+it cannot confirm physical feedback or cancel an already submitted effect. Disabling
+cancels Android playback. Pause/focus loss suspends new commands.
 
-Presets: `Selection`, `LightImpact`, `MediumImpact`, `HeavyImpact`, `Success`, `Warning`, `Error`.
+Other projects can install the reusable package with this Git URL:
 
-| Result | Meaning |
-|---|---|
-| Dispatched | Native call accepted; physical playback is not confirmed |
-| Disabled | User disabled feedback, application suspended, or backend inactive |
-| RateLimited | Too soon after the previous dispatched/simulated request |
-| Unavailable | Unsupported platform, missing hardware, or missing Android permission |
-| Simulated | Editor request recorded, no native call |
-| BackendFailure | Native error or bridge failure |
-
-`Haptics.Capabilities` reports backend availability, cancellation, simulation, and
-experimental status. iOS availability is **Unknown**: UIKit offers no public API
-that proves a generator will produce physical feedback. `Haptics.Diagnostics`
-records the last request, result, monotonic timestamp, count, and C# exception text
-when available. A diagnostic timestamp is not a measurement of motor onset.
-
-Disabling cancels Android playback; UIKit has no general cancellation facility.
-Pause/focus loss suspends new requests; foregrounding resumes only when enabled.
-Only successful dispatch/simulation consumes the default 40 ms interval.
-The policy uses a monotonic clock, independent of `Time.timeScale`.
-
-## Support status
-
-| Environment | Implementation | Evidence |
-|---|---|---|
-| Unity Editor | Simulation and diagnostics | Tests supplied; Unity execution pending |
-| Android API 23+ | Vibrator/VibrationEffect, API-gated methods | Native build and mapping checks; physical-device testing pending |
-| iOS 13+ | UIKit feedback generators | **Experimental**; macOS compilation workflow supplied; no device verification |
-| Desktop/WebGL | Safe unavailable backend | Unity execution pending |
-
-Android uses `VIBRATE` declared in the AAR's manifest and touch/sonification usage.
-The operating system and user settings may suppress feedback. OEM hardware varies.
-The package does not override these settings. See [platform notes](Documentation~/platforms.md).
-
-## Try the playground
-
-Install **uGUI 2.0.0**, import **TMP Essentials** from Window > TextMeshPro,
-import **Haptics Playground** from Package Manager, then
-select **Tools > Tactile Foundry > Create Playground Scene**. Enter Play Mode.
-The sample builds its UI at runtime using the project's TMP settings/font.
-The scene menu asks to save work, writes an Assets/Scenes scene, and
-sets the build scene list. See [sample instructions](Samples~/Playground/README.md).
-
-The panel tests all presets, enabled state and rate limiting. The target game adds
-visible feedback to hits, mistakes and completion. Optional audio clips can be assigned.
-**Window > Tactile Foundry > Haptics** opens Editor simulation diagnostics.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    Game[Gameplay or UI] --> Facade[Unity facade and lifecycle host]
-    Facade --> Router[Unity-free routing policy and monotonic clock]
-    Router --> Editor[Editor simulation]
-    Router --> Android[JNI bridge → Android Vibrator]
-    Router --> iOS[Native C ABI → UIKit generators]
-    Router --> Other[Unavailable backend]
+```text
+https://github.com/mahmoud1011/tactile-haptics.git?path=/Packages/com.tactilefoundry.haptics
 ```
 
-Runtime code has no Editor references or UI package dependency. The sample is optional.
-Native numeric IDs are fixed across languages. Android source, AAR and fingerprint
-are kept together; CI rebuilds and compares the artifact.
+The package's minimum intended API baseline remains Unity 6.3; execution-verified
+compatibility must be recorded separately. See [platform notes](Packages/com.tactilefoundry.haptics/Documentation~/platforms.md).
 
 ## Build and verify
 
-Requires Node **24**, .NET **8** for the policy tests, JDK **17**, and Android SDK
-`platforms;android-36` for AAR compilation. No Gradle or AndroidX dependency is needed.
+Requires Node 24, .NET 8 for policy checks, and JDK 17 + Android API 36 reference files
+for native AAR builds. Set JAVA_HOME and ANDROID_HOME for the native commands.
 
 ```text
 dotnet run --project Tests~/Core.Tests/Core.Tests.csproj
@@ -115,29 +95,22 @@ node tools~/pack.mjs
 node tools~/verify-archive.mjs
 ```
 
-Set `JAVA_HOME` and `ANDROID_HOME` as appropriate. To intentionally rebuild the AAR,
-omit `--check`, then review the AAR and source fingerprint together.
-`node tools~/meta.mjs --write` creates missing stable metadata without rewriting GUIDs.
-On Windows without .NET SDK, `tools~/test-core-framework.mjs` can use a supplied modern
-Roslyn `CSC_PATH`; it runs the same policy checks against .NET Framework instead.
+The packer exports only the embedded package, not the Unity project or toolchains.
+Windows without .NET SDK can use `tools~/test-core-framework.mjs` with a modern
+Roslyn CSC_PATH. Source changes to Android require rebuilding the AAR and fingerprint.
 
-See [testing](docs~/testing.md), [benchmark methodology](docs~/benchmarks.md),
-[development project](Development~/README.md), and [release checklist](docs~/releasing.md).
-Real demo footage and measurements will be added after physical-device validation.
-No benchmark numbers, demo footage, CI status or device results are fabricated.
+Unity tests require Unity Test Framework and this package in the project's `testables`
+list; configure that when running the integration checks. Do not change project package
+versions merely to match the earlier development scaffold.
 
-## Roadmap
+See [testing](docs~/testing.md), [benchmarks](docs~/benchmarks.md),
+[architecture](docs~/architecture.md), and [release checklist](docs~/releasing.md).
+No physical-device results, benchmark numbers or demo footage are fabricated.
 
-- Complete Unity import/build checks and Android physical-device validation.
-- Stabilize the preset API; release 1.0 only after Android acceptance evidence.
-- Validate iOS on a Mac and iPhone before changing its experimental designation.
-- Evaluate custom patterns/Core Haptics from actual usage, in a later release.
+## Roadmap and license
 
-Notifications, VR/controller rumble, loops, global intensity scaling and a pattern
-editor are outside this release. See the [portfolio roadmap](docs~/roadmap.md).
-
-## Contribute and license
-
-Bug reports should include Unity version, device/OS, preset, result and reproduction
-steps. See [CONTRIBUTING](CONTRIBUTING.md) and [SECURITY](SECURITY.md).
-MIT © 2026 Mahmoud Anwar. Product and code identity: Tactile Foundry.
+Complete Unity/Android validation before stabilizing 1.0. iOS stays experimental
+until Mac/iPhone validation. Custom patterns, Core Haptics, loops, notifications,
+controller rumble and intensity scaling are outside this release.
+See [portfolio roadmap](docs~/roadmap.md) and [CONTRIBUTING](CONTRIBUTING.md).
+MIT © 2026 Mahmoud Anwar. Product/code identity: Tactile Foundry.

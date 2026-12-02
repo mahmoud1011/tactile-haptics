@@ -25,3 +25,13 @@ Why an AAR in Git: UPM users should not install Java build tools. Its source and
 deterministic build are included, with hash checks and a source rebuild CI gate.
 Release packaging uses an explicit allowlist so development projects and downloaded
 toolchains cannot leak into the installable package.
+
+## Root Unity project layout
+
+Assets, Packages/manifest.json and ProjectSettings come from the fresh Hub project.
+The reusable UPM package is embedded under Packages/com.tactilefoundry.haptics.
+Runtime/Editor/Test/sample GUIDs are preserved when moving the package.
+The development project no longer depends on its own parent through file:../...
+The package's Git install URL now requires ?path=/Packages/com.tactilefoundry.haptics.
+The tarball still contains only the reusable package. Repository build tools and
+native sources stay outside Assets and outside the embedded package.

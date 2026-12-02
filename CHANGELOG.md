@@ -4,6 +4,10 @@ Changes follow Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
 
+### Changed
+- Use the repository root as the Unity project and embed the reusable package under Packages/com.tactilefoundry.haptics.
+- Remove the obsolete Development~ project; retain the fresh Hub-generated root project.
+
 ### Added
 - 0.1.0 package foundation, seven presets and explicit routing outcomes.
 - Android Java bridge, deterministic AAR build and lifecycle cancellation.

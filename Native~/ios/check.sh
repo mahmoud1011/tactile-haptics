@@ -6,5 +6,5 @@ sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
 mkdir -p artifacts
 xcrun --sdk iphoneos clang++ -isysroot "$sdk" -target arm64-apple-ios13.0 \
   -fobjc-arc -fmodules -Wall -Wextra -Werror -c \
-  Runtime/Plugins/iOS/TactileHaptics.mm -o artifacts/TactileHaptics.o
+  Packages/com.tactilefoundry.haptics/Runtime/Plugins/iOS/TactileHaptics.mm -o artifacts/TactileHaptics.o
 echo "iOS UIKit bridge compiled; Unity linkage and device behavior remain unverified."
