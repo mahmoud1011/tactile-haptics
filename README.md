@@ -1,5 +1,7 @@
 # Tactile Haptics
 
+Continuing on another PC or in a new chat? Read [HANDOFF.md](HANDOFF.md) for the current state, known blockers and next checkpoint.
+
 Native mobile haptic presets for Unity, by **Tactile Foundry**. MIT licensed.
 
 **0.1.0 development preview. Android device validation is pending. iOS is experimental
