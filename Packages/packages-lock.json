@@ -1,5 +1,11 @@
 {
   "dependencies": {
+    "com.tactilefoundry.haptics": {
+      "version": "file:com.tactilefoundry.haptics",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.unity.adaptiveperformance": {
       "version": "6.0.0",
       "depth": 1,
