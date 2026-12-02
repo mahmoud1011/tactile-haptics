@@ -24,23 +24,45 @@ namespace TactileFoundry.Haptics.Samples.Editor
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
         }
 
-        // Batch entry points for the dedicated development project only.
+        // Also callable from batch mode after the sample has been prepared.
+        [MenuItem("Tools/Tactile Foundry/Build Android ARMv7 and ARM64 APK")]
         public static void BuildAndroid()
         {
-            CreateScene();
-            PlayerSettings.companyName = "Tactile Foundry";
-            PlayerSettings.productName = "Tactile Haptics Playground";
-            PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.tactilefoundry.haptics.playground");
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
-            PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-            Directory.CreateDirectory("Builds");
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-                scenes = new[] { ScenePath }, locationPathName = "Builds/tactile-playground.apk",
-                target = BuildTarget.Android, options = BuildOptions.Development
-            });
-            if (report.summary.result != BuildResult.Succeeded)
-                throw new System.InvalidOperationException("Android player build failed: " + report.summary.result);
+            if (!File.Exists(ScenePath))
+                throw new FileNotFoundException("Prepare and save the playground scene before building.", ScenePath);
+
+            var android = UnityEditor.Build.NamedBuildTarget.Android;
+            var company = PlayerSettings.companyName;
+            var product = PlayerSettings.productName;
+            var identifier = PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.Android);
+            var minSdk = PlayerSettings.Android.minSdkVersion;
+            var architectures = PlayerSettings.Android.targetArchitectures;
+            var scriptingBackend = PlayerSettings.GetScriptingBackend(android);
+            try
+            {
+                PlayerSettings.companyName = "Tactile Foundry";
+                PlayerSettings.productName = "Tactile Haptics Playground";
+                PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.tactilefoundry.haptics.playground.compat");
+                PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
+                PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
+                PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7 | AndroidArchitecture.ARM64;
+                Directory.CreateDirectory("Builds~");
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+                    scenes = new[] { ScenePath }, locationPathName = "Builds~/tactile-playground-compat.apk",
+                    target = BuildTarget.Android, options = BuildOptions.Development
+                });
+                if (report.summary.result != BuildResult.Succeeded)
+                    throw new System.InvalidOperationException("Android player build failed: " + report.summary.result);
+            }
+            finally
+            {
+                PlayerSettings.companyName = company;
+                PlayerSettings.productName = product;
+                PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, identifier);
+                PlayerSettings.Android.minSdkVersion = minSdk;
+                PlayerSettings.Android.targetArchitectures = architectures;
+                PlayerSettings.SetScriptingBackend(android, scriptingBackend);
+            }
         }
     }
 }

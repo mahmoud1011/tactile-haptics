@@ -4,13 +4,17 @@
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
 [Bb]uilds/
+Builds~/
+.utmp/
 bin/
 obj/
 .vs/
 .idea/
 .DS_Store
 *.csproj.user
+/*.csproj
 *.sln
+/*.slnx
 *.tgz
 .tools/
 artifacts/

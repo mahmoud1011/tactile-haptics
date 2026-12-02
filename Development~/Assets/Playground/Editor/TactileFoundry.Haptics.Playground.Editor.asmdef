@@ -1,1 +1,0 @@
-{"name":"TactileFoundry.Haptics.Playground.Editor","rootNamespace":"TactileFoundry.Haptics.Samples.Editor","references":["TactileFoundry.Haptics.Playground","Unity.TextMeshPro"],"includePlatforms":["Editor"]}

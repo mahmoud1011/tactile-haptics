@@ -1,9 +1,0 @@
-﻿<Solution>
-  <Project Path="Assembly-CSharp.csproj" />
-  <Project Path="TactileFoundry.Haptics.Playground.Editor.csproj" />
-  <Project Path="TactileFoundry.Haptics.Editor.csproj" />
-  <Project Path="TactileFoundry.Haptics.csproj" />
-  <Project Path="TactileFoundry.Haptics.Core.csproj" />
-  <Project Path="TactileFoundry.Haptics.Tests.csproj" />
-  <Project Path="TactileFoundry.Haptics.Playground.csproj" />
-</Solution>

@@ -4,9 +4,9 @@ Continuing on another PC or in a new chat? Read [HANDOFF.md](HANDOFF.md) for the
 
 Native mobile haptic presets for Unity, by **Tactile Foundry**. MIT licensed.
 
-**0.1.0 development preview. Android device validation is pending. iOS is experimental
-and device-unverified. The root project is Unity 6000.5.8f1; its haptics integration
-has not yet been executed in Unity by the preparation agent.**
+**0.1.0 development preview. Unity EditMode tests and Android player build pass;
+Android installation and haptics on a phone remain unverified. iOS is experimental
+and device-unverified. The root project uses Unity 6000.5.8f1.**
 
 ## Open the Unity project
 
@@ -53,6 +53,12 @@ if Unity requests them; Examples & Extras are not needed.
 The sample has seven preset buttons, enable/rate-limit controls, diagnostics,
 a ten-target game, optional sound hooks and an opt-in CSV dispatch benchmark.
 Editor playback is simulation. **Window > Tactile Foundry > Haptics** opens diagnostics.
+
+**Tools > Tactile Foundry > Build Android ARMv7 and ARM64 APK** builds an ignored
+debug test APK at `Builds~/tactile-playground-compat.apk`. It requires Android
+8.0+ (API 26); Unity 6000.5.8f1 rejects a lower minimum. The embedded native
+haptics bridge has an API 23 design baseline, which does not lower the Unity
+player's requirement. Device installation and physical feedback still need testing.
 
 ## Use the package
 
@@ -101,9 +107,10 @@ The packer exports only the embedded package, not the Unity project or toolchain
 Windows without .NET SDK can use `tools~/test-core-framework.mjs` with a modern
 Roslyn CSC_PATH. Source changes to Android require rebuilding the AAR and fingerprint.
 
-Unity tests require Unity Test Framework and this package in the project's `testables`
-list; configure that when running the integration checks. Do not change project package
-versions merely to match the earlier development scaffold.
+Unity EditMode integration tests currently pass (2/2) in the root project. The
+Android player builds, but no connected phone has been used to validate install,
+runtime UI or physical feedback. Do not change project package versions merely
+to match the earlier development scaffold.
 
 See [testing](docs~/testing.md), [benchmarks](docs~/benchmarks.md),
 [architecture](docs~/architecture.md), and [release checklist](docs~/releasing.md).

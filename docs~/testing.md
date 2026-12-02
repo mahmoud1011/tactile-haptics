@@ -17,6 +17,26 @@ versions, commit hash and logs for each executed check. See artifacts/ for local
 | iOS macOS compile | Pending — workflow provided, not run locally |
 | iOS Unity export/link + physical device | Pending — experimental |
 
+## 2026-12-02 local checkpoint
+
+The existing Android APK built successfully in Unity according to Editor.log,
+passes archive integrity and v2 debug-signature verification, and contains only
+ARM64 native libraries. It requires Android API 26 or newer. The owner reports
+installation failure on an older phone; the exact model, Android version, and
+installer error are pending. ADB reported no connected devices. This is not a
+successful install or device test.
+
+The canonical sample provides an ARMv7/ARM64 build command with a separate test
+application ID. Unity 6000.5.8f1 built the APK and `aapt` confirmed both ABIs,
+but the actual minimum is API 26. Unity logged that API 26 is its minimum and
+rejected an attempted API 23 setting. The command was corrected to request
+API 26. The APK has not been installed on a device.
+
+After removing the obsolete `Development~` copy, local policy (31 checks), Java
+mapping, AAR source comparison, package validation, and archive verification
+passed. Unity EditMode integration tests passed (2/2). Unity Play Mode and
+physical-device tests have not yet run in this checkpoint.
+
 ## Unity handoff
 
 1. Use Unity 6000.5.8f1 and open the repository root, which now contains Assets, Packages and ProjectSettings.

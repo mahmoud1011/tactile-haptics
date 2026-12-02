@@ -1,8 +1,47 @@
 # ChatGPT continuation handoff — Tactile Haptics
 
-Updated: **2026-12-02**. Code/assets baseline: **ec84d37** (`unity example setup`).
+Updated: **2026-12-02**. Previous code/assets baseline: **ec84d37** (`unity example setup`).
 This document is for continuing locally on the PC that can run Unity. Inspect the
 current checkout and Editor before assuming any recorded state is still current.
+
+## Local checkpoint — 2026-12-02
+
+The current checkout was audited on the Unity PC. The obsolete `Development~`
+sample copy was removed after comparing it with the canonical package sample;
+the only different file was its outdated README. Unused TMP Examples & Extras
+were removed after confirming no remaining project references. Generated root
+`.csproj`/`.slnx` files were removed from Git tracking but kept locally, and
+`.gitignore` now excludes them, `Builds~/`, and `.utmp/`.
+
+The existing `Assets/Playground` copy matches the canonical sample byte-for-byte.
+The current build scene is `Assets/Scenes/TactilePlayground.unity`. The owner has
+uncommitted ProjectSettings, URP, and TMP asset changes; preserve and review them.
+Unity's Editor log reports a successful Android build of `Builds~/HapticZ.apk`
+on this PC. The APK passes ZIP integrity, Android manifest and v2 signature
+checks, and includes the scene and ARM64 libraries. It has minSdk 26, targetSdk
+36, application ID `com.TactileFoundry.Haptics`, and a debug certificate. The
+owner reports that installation fails on an older phone, but no exact device
+model, Android version, or installer error has been provided. ADB found no
+connected device. Do not infer that install or runtime behavior passed.
+
+Local checks now pass: 31 core checks, Java mapping, AAR source comparison,
+package validation, and archive verification (85 entries). Unity EditMode tests
+passed (2/2), and a new Android player build completed. Unity Play Mode and
+physical-device tests remain open. The Git remote is the existing public
+`mahmoud1011/tactile-haptics` repository; no preview release exists yet.
+The canonical sample now has an ARMv7/ARM64 APK build command with a separate
+test application ID. The generated `Assets/Playground` sample was refreshed,
+Unity EditMode tests passed (2/2), and Unity built the APK successfully. The
+result is `Builds~/tactile-playground-compat.apk` (75,424,372 bytes, SHA-256
+`fdb9026c1fae8e0e1b4434c2c7d18b78c7461c11ededbef70e72d29b31493ccb`).
+Its manifest lists both ABIs but still requires Android API 26. Unity
+6000.5.8f1 logged that API 26 is its minimum and rejected the attempted API 23
+setting. The build command was corrected to request API 26 explicitly. The
+owner has not tested this APK on a device. No device is connected through ADB.
+The public GitHub repository exists but has no release. Its latest CI run passed
+core and iOS object-compilation jobs; Android stopped in `setup-android@v3`
+because Google's deprecated `tools` package is unavailable. The workflow now
+uses `setup-android@v4`; it needs a new GitHub run to confirm the fix.
 
 ## 1. Goal and decisions already made
 
@@ -34,7 +73,7 @@ model/OS and results have not been recorded. Mac/iPhone access has not been esta
 iOS remains experimental. The preparation machine could not run Unity, so prior
 source/native checks must not be presented as successful Unity/device execution.
 
-## 2. Resume here: current issues and first checkpoint
+## 2. Historical first checkpoint from ec84d37
 
 **First objective: get the existing root-project playground running cleanly in the
 Editor, then build and test on Android.** No confirmed successful Play Mode/device
